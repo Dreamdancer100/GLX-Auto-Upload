@@ -176,6 +176,121 @@ Free and fully usable for 14 days. After that you activate the program with your
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+Based on GLX Auto-Upload **0.7.2** (08 Dec 2026).
+
+### 🌍 11 connection types
+
+| Type | Sign-in | Special feature |
+|---|---|---|
+| 🔐 SFTP (default) | password or private key (.ppk or OpenSSH) | the server copies further target folders itself |
+| 🔒 FTPS | user and password | server certificate is remembered |
+| 📡 FTP | user and password | unencrypted |
+| 💠 GLX FTP-Seite | upload key | plugin version 1.8.8 or newer, no FTP account needed |
+| 📰 WordPress media library | application password | files are only added |
+| 🧩 Joomla 4 and 5 | API token | media storage selectable |
+| ☁️ Nextcloud | app password | |
+| 🗄️ WebDAV (other cloud) | app password | |
+| 📦 SourceForge | own SSH key, created by the program | optional release API key for the "latest" download |
+| 🐙 GitHub | token or "Connect with GitHub" in the browser | every version becomes a release |
+| ▶️ Google Play | service account (JSON key file) | AAB to internal, closed or open testing or production |
+
+Under **Targets ▾** you can switch off any connection temporarily with one tick – without error messages.
+
+### 🔎 How it finds the new version
+
+<details>
+<summary>5 search locations and 10 places for the version number</summary>
+
+**Where is the new version?**
+- In an output folder (name contains "Ausgabe")
+- In a subfolder named after the version
+- In subfolders, up to 3 levels deep
+- File in the folder itself or a subfolder
+- Directly in the chosen folder
+
+**The version number is …**
+- in the folder name
+- in `version.json`
+- in the EXE (file version)
+- in the EXE's name
+- in the Zip's name
+- inside the Zip (`version.json`, `manifest.json`, plugin header, Was-ist-neu)
+- in the XPI's name
+- in the APK's name
+- in the DMG's name
+- in the TGZ's name
+
+</details>
+
+- **Two program types:** program (output folder with setup) or package (Zip, XPI, APK)
+- **Name filter** with `*` when several programs share one folder
+- **"What is there locally"** shows the detected version at once and every file with "OK" (goes along) or "stays"
+- Never uploaded: folders such as `_zu_loeschen`, `Papierkorb`, `alt`, `backup` and source archives such as `…-Quelle.zip` or `…-source.zip`
+
+### 📂 Target folders and rules
+
+| Rule | What happens |
+|---|---|
+| Replace contents | upload and check everything first, then remove the old contents – without a setup nothing is deleted |
+| Add only | new files are added, existing ones stay |
+| Archive subfolder | subfolder named after the version, the newest ones are kept |
+| Setup archive | only the setup EXE with the version in its name, nothing is deleted |
+
+**12 file types selectable per folder:** All · EXE · MSI · ZIP · XPI · APK · AAB · DMG · TGZ · JSON · TXT · XML (PAD) – plus any number of your own extensions via "+". The PAD file (`…_pad.xml`) always goes along, except into update folders.
+
+### 🐙 Publishing on GitHub, SourceForge and Google Play
+
+- **GitHub:** release with tag and title from placeholders such as `{version}` and `{programm}`; the description comes from `Whats-new.txt`, otherwise from `Was-ist-neu.txt`
+- **SourceForge:** every version in its own folder, folder name with placeholders
+- **Google Play:** AAB from the version folder, release notes from `Was-ist-neu.txt` (German) and `Whats-new.txt` (English), at most 500 characters each
+- **"Find existing …"** finds your existing GitHub repositories and SourceForge projects and links them to your programs
+- **"Sync now"** uploads the current version there afterwards, your server is not touched
+- GLX Auto-Upload never creates repositories or projects itself
+
+### ⚙️ Settings
+
+<details>
+<summary>Behaviour, sounds, licence, backup</summary>
+
+- **Theme** – 12 of them: GLX · Dark · Light · OLED · Ocean · Forest · Evening · Ruby · Sand · Lavender · Silbermuschel · Contrast
+- **Language** – German or English
+- **Simultaneous uploads** – 1 to 5 (default 2); uploads into the same folders wait for each other
+- **Quiet time in seconds** – how long the folder must stay unchanged before uploading
+- **Check every … seconds** – how often the program folders are checked
+- **Versions kept in the archive**
+- **Only in the taskbar at Windows start**
+- **Sounds** – one for "uploaded successfully" and one for "failed": 7 confirmation sounds, 8 alarm and error sounds, 20 sounds from GLX Mail, the Windows sound, your own WAV file or no sound
+- **Back up list** – programs, categories and target folders as a file, without passwords; plus automatic backups at every start and save, the newest 30 are kept
+- **Licence** – 14 days fully usable, then activation with a GLX token; without internet a licence keeps working for 14 days
+- **Update** – only from glx-tools.de, verified with a checksum before it starts
+
+</details>
+
+### 🖥️ Everyday use
+
+- **Round button at the top right:** green ring = working in the background, red ring = off
+- **"Auto" column:** ticked = upload right away, unticked = ask first (Upload, Later, Skip)
+- **"On the server" column:** the real version in the target folders, checked at start, every 15 minutes and on demand
+- **One message window at the bottom right** for progress (folder, file, speed, time left), questions and reports; done messages close after 5 seconds
+- **History** of all uploads and a detailed log
+- **Categories** you rename or delete right in the overview, server explorer to pick target folders
+- **New file in an already uploaded version** (e.g. the PAD file) is detected and uploaded
+- **SSH key moved?** The program finds it again by itself
+- **Splash screen** in the chosen theme with real loading progress (new in 0.7.2)
+- **Searchable help** in German and English
+
+### 🔗 Working together with GLX Installer Builder and GLX FTP-Seite
+
+1. **[GLX Installer Builder](https://github.com/Dreamdancer100/GLX-Installer-Builder)** places new versions in the folder `<Program> <Date> Ausgabe <Version>`.
+2. **GLX Auto-Upload** detects the output folder, waits until the builder has finished writing and uploads the setup, `version.json`, Was-ist-neu/Whats-new and the PAD file.
+3. **[GLX FTP-Seite](https://github.com/Dreamdancer100/GLX-FTP-Seite)** receives the files directly into its download folders using the upload key, records checksum and version number and reports the version to GLX-Lizenz – then the programs offer the update to your customers.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Requirements
 
 - Windows 10 or Windows 11 (64-bit)

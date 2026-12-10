@@ -170,6 +170,121 @@ Updates mit einem Klick, vorher mit Prüfsumme geprüft. Eine ältere Version be
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 Was steckt drin
+
+Stand: GLX Auto-Upload **0.7.2** (08.12.2026).
+
+### 🌍 11 Verbindungsarten
+
+| Art | Anmeldung | Besonderheit |
+|---|---|---|
+| 🔐 SFTP (Standard) | Passwort oder privater Schlüssel (.ppk oder OpenSSH) | weitere Ziel-Ordner kopiert der Server selbst |
+| 🔒 FTPS | Benutzer und Passwort | Server-Zertifikat wird gemerkt |
+| 📡 FTP | Benutzer und Passwort | unverschlüsselt |
+| 💠 GLX FTP-Seite | Upload-Schlüssel | ab Plugin-Version 1.8.8, ohne FTP-Konto |
+| 📰 WordPress-Mediathek | Anwendungspasswort | Dateien kommen nur dazu |
+| 🧩 Joomla 4 und 5 | API-Token | Medien-Speicher wählbar |
+| ☁️ Nextcloud | App-Passwort | |
+| 🗄️ WebDAV (andere Cloud) | App-Passwort | |
+| 📦 SourceForge | eigener SSH-Schlüssel, vom Programm erzeugt | optional Release-API-Schlüssel für den „Latest“-Download |
+| 🐙 GitHub | Token oder „Mit GitHub verbinden“ im Browser | jede Version wird ein Release |
+| ▶️ Google Play | Dienstkonto (JSON-Schlüsseldatei) | AAB in Interner Test, Geschlossener Test, Offener Test oder Produktion |
+
+Unter **Ziele ▾** schaltest du jeden Zugang mit einem Haken vorübergehend ab – ohne Fehlermeldung.
+
+### 🔎 So findet es die neue Version
+
+<details>
+<summary>5 Suchorte und 10 Fundstellen für die Versionsnummer</summary>
+
+**Wo liegt die neue Version?**
+- In einem Ausgabe-Ordner (Name enthält „Ausgabe“)
+- In einem Unterordner mit Versionsnummer
+- In Unterordnern, bis 3 Ebenen tief
+- Datei im Ordner selbst oder einem Unterordner
+- Direkt im gewählten Ordner
+
+**Die Versionsnummer steht …**
+- im Ordnernamen
+- in der `version.json`
+- in der EXE (Dateiversion)
+- im Namen der EXE
+- im Namen der Zip
+- in der Zip (`version.json`, `manifest.json`, Plugin-Kopf, Was-ist-neu)
+- im Namen der XPI
+- im Namen der APK
+- im Namen der DMG
+- im Namen der TGZ
+
+</details>
+
+- **Zwei Programmarten:** Programm (Ausgabe-Ordner mit Setup) oder Paket (Zip, XPI, APK)
+- **Namensfilter** mit `*`, wenn mehrere Programme in einem Ordner liegen
+- **„Was gerade lokal da ist“** zeigt sofort die erkannte Version und jede Datei mit „OK“ (geht mit) oder „bleibt“
+- Nie hochgeladen werden Ordner wie `_zu_loeschen`, `Papierkorb`, `alt`, `backup` und Quellcode-Archive wie `…-Quelle.zip` oder `…-source.zip`
+
+### 📂 Ziel-Ordner und Regeln
+
+| Regel | Was passiert |
+|---|---|
+| Inhalt ersetzen | erst alles hochladen und prüfen, dann den alten Inhalt entfernen – ohne Setup wird nichts gelöscht |
+| Nur dazulegen | neue Dateien kommen dazu, vorhandene bleiben |
+| Archiv-Unterordner | Unterordner mit Versionsnummer, die neuesten bleiben stehen |
+| Setup-Archiv | nur die Setup-EXE mit Versionsnummer im Namen, nichts wird gelöscht |
+
+**12 Dateiarten je Ordner wählbar:** Alle · EXE · MSI · ZIP · XPI · APK · AAB · DMG · TGZ · JSON · TXT · XML (PAD) – dazu beliebig viele eigene Endungen über „+“. Die PAD-Datei (`…_pad.xml`) geht immer mit, außer in Update-Ordner.
+
+### 🐙 Veröffentlichen bei GitHub, SourceForge und Google Play
+
+- **GitHub:** Release mit Tag und Titel aus Platzhaltern wie `{version}` und `{programm}`; die Beschreibung kommt aus `Whats-new.txt`, sonst aus `Was-ist-neu.txt`
+- **SourceForge:** jede Version in einem eigenen Ordner, Ordnername mit Platzhaltern
+- **Google Play:** AAB aus dem Versionsordner, Hinweise aus `Was-ist-neu.txt` (Deutsch) und `Whats-new.txt` (Englisch), je höchstens 500 Zeichen
+- **„Vorhandene suchen …“** findet deine schon bestehenden GitHub-Repositories und SourceForge-Projekte und ordnet sie deinen Programmen zu
+- **„Jetzt synchronisieren“** lädt die aktuelle Version nachträglich nur dorthin hoch, dein Server bleibt unberührt
+- Repositories und Projekte legt GLX Auto-Upload nie selbst an
+
+### ⚙️ Einstellungen
+
+<details>
+<summary>Verhalten, Töne, Lizenz, Sicherung</summary>
+
+- **Design** – 12 Stück: GLX · Dunkel · Hell · OLED · Ozean · Wald · Abend · Rubin · Sand · Lavendel · Silbermuschel · Kontrast
+- **Sprache** – Deutsch oder Englisch
+- **Gleichzeitige Uploads** – 1 bis 5 (Standard 2); Uploads in dieselben Ordner warten aufeinander
+- **Ruhezeit in Sekunden** – so lange muss der Ordner still liegen, bevor hochgeladen wird
+- **Nachsehen alle … Sekunden** – wie oft die Programmordner geprüft werden
+- **Versionen im Archiv behalten**
+- **Beim Windows-Start nur in der Taskleiste**
+- **Töne** – je ein Ton für „Erfolgreich hochgeladen“ und „Gescheitert“: 7 Bestätigungstöne, 8 Alarm- und Fehlertöne, 20 Töne aus GLX Mail, Windows-Ton, eigene WAV-Datei oder kein Ton
+- **Liste sichern** – Programme, Kategorien und Ziel-Ordner als Datei, ohne Passwörter; dazu automatische Sicherungen bei jedem Start und Speichern, die neuesten 30 bleiben
+- **Lizenz** – 14 Tage voll nutzbar, danach Freischaltung mit GLX-Token; ohne Internet läuft eine Lizenz 14 Tage weiter
+- **Update** – nur von glx-tools.de, vor dem Start mit Prüfsumme geprüft
+
+</details>
+
+### 🖥️ Bedienung
+
+- **Runder Knopf oben rechts:** grüner Ring = arbeitet im Hintergrund, roter Ring = aus
+- **Spalte „Auto“:** mit Haken sofort hochladen, ohne Haken vorher fragen (Hochladen, Später, Überspringen)
+- **Spalte „Auf dem Server“:** echte Version in den Ziel-Ordnern, geprüft beim Start, alle 15 Minuten und auf Knopfdruck
+- **Ein Meldungsfenster unten rechts** für Fortschritt (Ordner, Datei, Tempo, Restzeit), Rückfragen und Berichte; Fertig-Meldungen schließen sich nach 5 Sekunden
+- **Verlauf** aller Uploads und ausführliches Protokoll
+- **Kategorien** zum Umbenennen und Löschen direkt in der Übersicht, Server-Explorer zum Anklicken der Ziel-Ordner
+- **Neue Datei in einer schon hochgeladenen Version** (z. B. die PAD-Datei) wird erkannt und nachgeladen
+- **SSH-Schlüssel verschoben?** Das Programm sucht ihn selbst wieder
+- **Startbildschirm** im eingestellten Design mit echtem Ladefortschritt (neu in 0.7.2)
+- **Hilfe mit Suche** auf Deutsch und Englisch
+
+### 🔗 Zusammenspiel mit GLX Installer Builder und GLX FTP-Seite
+
+1. **[GLX Installer Builder](https://github.com/Dreamdancer100/GLX-Installer-Builder)** legt neue Fassungen im Ordner `<Programm> <Datum> Ausgabe <Version>` ab.
+2. **GLX Auto-Upload** erkennt den Ausgabe-Ordner, wartet, bis der Builder fertig geschrieben hat, und lädt Setup, `version.json`, Was-ist-neu/Whats-new und PAD-Datei hoch.
+3. **[GLX FTP-Seite](https://github.com/Dreamdancer100/GLX-FTP-Seite)** nimmt die Dateien per Upload-Schlüssel direkt in ihre Download-Ordner an, trägt Prüfsumme und Versionsnummer ein und meldet die Version an GLX-Lizenz – dann bieten die Programme beim Kunden das Update an.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Systemanforderungen
 
 - Windows 10 oder Windows 11 (64-Bit)
