@@ -197,6 +197,21 @@ Support: **info@glx-tools.de**
 
 ---
 
+<!-- glx-family:start -->
+## 🧭 Die GLX Programmfamilie
+
+GLX Auto-Upload gehört zu diesen GLX Programmgruppen:
+
+**Werkzeuge für Entwickler** · [Gruppe anzeigen](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-developer&type=repositories)
+- [GLX Installer Builder](https://github.com/Dreamdancer100/GLX-Installer-Builder) – Windows-Setups in 12 Sprachen bauen
+- [GLX FTP Seite](https://github.com/Dreamdancer100/GLX-FTP-Seite) – WordPress-Plugin, das deine Seite zum Download-Server macht
+- [GLX Node-RED Converter](https://github.com/Dreamdancer100/NodeRed-Converter) – wandelt ioBroker-Node-RED-Nodes in WebSocket-Nodes um
+
+🔎 [Alle GLX Programme auf GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
+<!-- glx-family:end -->
+
+---
+
 ## 📄 Lizenz
 
 Copyright © 2026 GLX Tools – Gordon Lehmann. Alle Rechte vorbehalten.  
